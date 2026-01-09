@@ -10,8 +10,8 @@ import (
 type CategoryPage = response.PageData[Response]
 
 type CreateOrUpdate struct {
-	Name     string `json:"name"`
-	IsActive *bool  `json:"is_active"` // pointer bool
+	Name     string `json:"name" validate:"required,min=2,max=100"`
+	IsActive *bool  `json:"is_active" validate:"required"` // pointer bool
 }
 
 type Filter struct {

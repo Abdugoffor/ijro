@@ -124,6 +124,10 @@ func (handler *categoryHandler) Create(ctx echo.Context) error {
 		}
 	}
 
+	if err := ctx.Validate(&req); err != nil {
+		return ctx.JSON(http.StatusBadRequest, echo.Map{"error": err.Error()})
+	}
+
 	data, err := handler.service.Create(ctx, req)
 	{
 		if err != nil {
@@ -148,6 +152,10 @@ func (handler *categoryHandler) Update(ctx echo.Context) error {
 		if err := ctx.Bind(&req); err != nil {
 			return ctx.JSON(http.StatusBadRequest, echo.Map{"error": err.Error()})
 		}
+	}
+
+	if err := ctx.Validate(&req); err != nil {
+		return ctx.JSON(http.StatusBadRequest, echo.Map{"error": err.Error()})
 	}
 
 	filter := func(tx *gorm.DB) *gorm.DB {
